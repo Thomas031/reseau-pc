@@ -1,10 +1,11 @@
-<!doctype html><html lang="fr"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Réseau • PC routier</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Réseau PC • Centre de gestion routière</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#09121c;color:#edf4fc;font:15px system-ui}header,footer,.row,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,footer{padding:15px 3%;background:#101d2b;border-bottom:1px solid #293847}strong{font:bold italic 23px Arial;letter-spacing:-1px}i{color:#ffbd46}small,label{display:block;color:#9eb3c7;font-size:12px}button,input,select{border:1px solid #34465b;border-radius:8px;background:#1a2a3b;color:inherit;padding:11px;font:inherit}button{cursor:pointer;font-weight:600;font-size:14px}button:hover,.on{border-color:#ffbf48;color:#ffbf48}button:disabled{opacity:.45;cursor:default}.primary,.primary:hover{color:#171d25;background:#ffbc42;border:0;padding:14px}.push{margin-left:auto}main{display:grid;grid-template-columns:1fr 375px;height:calc(100dvh - 135px);min-height:570px}#map{position:relative;overflow:hidden;background:#0d2028}svg{width:100%;height:100%;display:block}aside,dialog{background:#101c2a;border:1px solid #304155;padding:20px;overflow:auto}dialog{color:inherit;border-radius:18px;width:min(440px,94%);padding:28px}dialog::backdrop{background:#04101b99;backdrop-filter:blur(3px)}h1,h2,h3,p{margin:10px 0}p{color:#b4c6d9;line-height:1.55;font-size:14px}input,select,dialog button,.wide{width:100%;margin:7px 0}label{margin-top:14px}nav{gap:5px;margin-bottom:20px}nav button{flex:1}.card{padding:14px;background:#162638;border:1px solid #324457;border-radius:10px;margin:10px 0;text-align:left;width:100%}.selected{border-color:#ffbd46}em{color:#59e4bd;font-style:normal}b{font-variant-numeric:tabular-nums}progress{width:100%;accent-color:#58dfb5}.overlay{position:absolute;background:#0b1725ea;padding:12px 16px;border:1px solid #334455;border-radius:9px;left:18px;top:18px}.legend{top:auto;bottom:15px;font-size:12px;right:18px;justify-content:space-around}summary{cursor:pointer}footer{font-size:13px}.pin{cursor:pointer}.pin:hover{filter:brightness(1.4)}@media(max-width:850px){main{display:block;height:auto}#map{height:55vh;min-height:360px}.legend{gap:7px;bottom:3px;padding:5px}.overlay{left:5px;top:4px;padding:6px}.legend{top:auto}header{gap:8px;font-size:13px}aside{overflow:visible}header strong{font-size:18px}}
+*{box-sizing:border-box}body{margin:0;color:#ebf3fb;background:#09121c;font:14px/1.45 system-ui,sans-serif;--line:#2a3848;--gold:#ffbf48;--mint:#61dec3;color-scheme:dark}button,input,select{font:inherit;color:inherit;background:#182636;border:1px solid #334659;border-radius:8px;padding:10px 13px}button{cursor:pointer;font-weight:650;transition:background .15s}button:hover,.on{background:#293e51;border-color:#82b5d5}button:disabled{opacity:.48;cursor:default}input,select{display:block;width:100%;margin:6px 0 15px;padding:13px;background:#0a1420}button.gold{background:var(--gold);color:#191b20;border-color:transparent}button.gold:hover{background:#ffd47d}b{font-variant-numeric:tabular-nums}small,label,p{color:#a7bacd}small{font-size:12px}label{font-weight:550;font-size:13px}h1,h2,h3,p{margin:8px 0 14px}h1{font-size:32px;line-height:1.12;letter-spacing:-1px}h2{font-size:21px}h3{font-size:16px}i{font-style:normal;color:var(--gold)}em{color:var(--mint);font-style:normal}.row,header,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.push{margin-left:auto}.between{justify-content:space-between}.wide{width:100%;margin:4px 0}.brand{display:flex;align-items:center;gap:7px;letter-spacing:-1px;font:bold italic 22px Arial}.brand svg{width:36px;height:36px}.eyebrow{font:700 11px/1.45 monospace;letter-spacing:1.5px;text-transform:uppercase;color:#92aaca}.box,dialog,header,footer,aside{background:#101c29;border:1px solid var(--line)}.box{border-radius:11px;padding:14px;margin:10px 0}header,footer{padding:12px 18px}header{justify-content:space-between}footer{font-size:13px}footer span{flex:1}main{display:grid;grid-template-columns:280px 1fr 345px;height:calc(100dvh - 134px);min-height:600px}aside{padding:15px;overflow:auto;scrollbar-width:thin}nav{gap:4px;flex-wrap:nowrap}nav button{flex:1;font-size:13px;padding:9px 5px}#map{position:relative;background:#10242d;overflow:hidden}#scene{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.float{position:absolute;background:#0c1825ee;border:1px solid #374b5c;border-radius:9px;padding:12px;left:14px;top:14px}.bottom{top:auto;bottom:14px;right:14px;gap:5px 14px;font-size:12px}.zoom{position:absolute;right:12px;top:14px;display:grid;gap:5px}.job{border-left:4px solid var(--accent);text-align:left;padding:13px;margin:6px 0;width:100%}.job.on{outline:1px solid var(--accent)}.job strong{display:block;margin:5px 0;font-size:15px}.tag{font:bold 11px monospace;letter-spacing:.5px;background:#08121dbb;padding:4px 7px;border-radius:5px}.dim{opacity:.65}.line{border-top:1px solid var(--line);margin:14px 0}.pin{cursor:pointer}.pin:hover{filter:brightness(1.45)}progress{width:100%;accent-color:var(--mint);height:8px}.unit{text-align:left;display:flex;align-items:center;gap:10px}.unit svg{width:54px}.unit span{flex:1}.unit small{display:block;font-weight:400}.unit b{font-size:12px}.warn{color:#ff887d}dialog{border-radius:18px;width:min(470px,94%);padding:26px;color:inherit;max-height:92dvh;box-shadow:0 20px 70px #0007}dialog::backdrop{background:#06101ac9;backdrop-filter:blur(5px)}dialog.landing{width:min(970px,94%);padding:0}.split{display:grid;grid-template-columns:1.12fr 1fr}.cover{position:relative;overflow:hidden;min-height:530px;background:#132d39}.cover>svg{position:absolute;inset:0;width:100%;height:100%}.caption{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:32px;background:linear-gradient(#07172788,transparent 42%,#081724 98%)}.caption h1{font-size:clamp(34px,4vw,55px);letter-spacing:-2px;line-height:1.02}.caption p{max-width:340px;color:#dae7f6;font-size:16px}.form{padding:34px;align-self:center}.form button{padding:12px}.form nav{margin:20px 0}.form nav .on{color:var(--gold);border-color:#b98c44}.plain{background:none;border:none;color:#b6cadd}.tiny{font-size:12px;padding:7px 9px}.note{border-left:3px solid #67bbff;background:#152a40;padding:12px;color:#cee4f8;border-radius:5px;margin:12px 0}.form p{font-size:13px}.mission{color:#93b5da}.step{padding:8px 0;display:flex;gap:9px;align-items:center}.step b{border-radius:50%;background:#203343;width:24px;line-height:24px;text-align:center}.active b{background:var(--gold);color:black}.active{color:var(--gold)}@media(max-width:1130px){main{grid-template-columns:225px 1fr 310px}aside{padding:10px}header{gap:6px}.row{gap:7px}}@media(max-width:940px){main{height:auto;grid-template-columns:1fr 1.3fr}#map{grid-row:1;grid-column:1/-1;height:52vh;min-height:370px}aside{max-height:75vh}header,footer{padding:9px;font-size:13px}.float{padding:7px;left:6px;top:6px}.bottom{top:auto;bottom:5px}.zoom{top:6px;right:6px}}@media(max-width:700px){.split{display:block}.cover{min-height:155px}.caption{padding:16px}.caption p,.caption .eyebrow{display:none}.caption h1{font-size:29px;margin:0}.form{padding:20px}main{display:block}#queue{max-height:270px}#panel{max-height:none}#map{height:43vh;min-height:315px}.brand{font-size:18px}.bottom{font-size:10px}.job{padding:8px}.job strong{margin:2px 0}dialog{padding:16px}.row{gap:6px}header button{padding:8px}#stats{width:100%;justify-content:space-between;order:3}footer span{min-width:50%}}
 </style>
-<header><strong><i>⫽</i> RÉSEAU <i>PC</i></strong><div id=stats class="row push"></div><button id=pause onclick="speed(speedN?0:1)">▶ Démarrer</button><button onclick="speed(speedN===3?1:3)" id=fast>×1</button><button onclick="help()">?</button><button onclick="login()">Profils</button></header>
-<main><div id=map><svg viewBox="0 0 900 660" id=scene></svg><div class=overlay id=zone></div><div class="overlay legend row" id=keymap></div></div><aside><nav id=tabs></nav><section id=panel></section></aside></main><footer><button id="syncLabel" onclick="flush()">Connexion…</button><em>● RADIO</em><span id=radio></span></footer>
-<dialog id=modal></dialog>
+<header><div class="brand" id="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#ffbf48"/><path fill="#101c29" d="M6 33L15 7H25L34 33Z"/><path stroke="#ffbf48" stroke-width="2.5" stroke-dasharray="6 4" d="M20 33V6"/></svg>RÉSEAU <i>PC</i></div><div class="row" id="stats"></div><div class="row"><button id="pause" onclick="speed(speedN?0:1)">▶ Démarrer</button><button id="fast" onclick="speed(speedN===3?1:3)">×1</button><button onclick="help()">Guide</button><button onclick="login()" id="userBtn">Profils</button></div></header>
+<main><aside id="queue"></aside><div id="map"><svg id="scene" viewBox="0 0 900 820"></svg><div class="float" id="zone"></div><div class="zoom"><button onclick="zoom(1.3)">＋</button><button onclick="zoom(.77)">−</button><button onclick="zoom(0)">⌖</button></div><div class="float bottom row between" id="legend"></div></div><aside id="panel"></aside></main>
+<footer><em>● RADIO</em><span id="radio"></span><button class="tiny" id="soundBtn" onclick="toggleSound()">Son désactivé</button><button class="tiny" id="syncLabel" onclick="flush()">Connexion…</button></footer>
+<dialog id="modal"></dialog>
 <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
@@ -115,7 +116,11 @@ const colors=['#5aaaff','#ff7676','#ffca55','#b598ff','#51dfbf'],types=['Autorou
 let profiles=[],persist=true
 let g,tab=0,sel=1,speedN=0,services,roads,playing=false
 let auth,db,ref,rev=0,dirty=false,busy=null,blocked=false
-function save(){if(!ref)return;dirty=true;syncLabel.textContent='En attente';if(!speedN)flush()}
+let guest=false,filterMode=0,audioCtx,sound=false,cam=[450,410,1],drag,ready=false
+function save(){
+ if(guest){try{localStorage.reseauDemo2=JSON.stringify(profiles);syncLabel.textContent='Démo · locale'}catch{syncLabel.textContent='Démo · non enregistrée'}return}
+ if(!ref)return;dirty=true;syncLabel.textContent='En attente';if(!speedN)flush()
+}
 async function flush(){
  if(busy)return busy
  if(!dirty||blocked||!ref)return
@@ -145,7 +150,7 @@ async function boot(){
  await new Promise(resolve=>{const off=auth.onAuthStateChanged(()=>{off();resolve()})})
  if(auth.currentUser)await loadAccount()
  else account()
- }catch(e){show('<h2>Firebase indisponible</h2><p>Vérifie la configuration Web, la connexion et les règles Firestore.</p><button onclick="location.reload()">Réessayer</button>')}
+ }catch(e){account(false,true)}
 }
 async function loadAccount(){
  ref=db.collection('reseauPC').doc(auth.currentUser.uid)
@@ -154,79 +159,180 @@ async function loadAccount(){
  syncLabel.textContent='✓ Connecté'
  login()
 }
-function account(){
- show(`<small>RÉSEAU PC · ESPACE JOUEUR</small><h1>Prise de service</h1><form id="access"><label>Adresse e-mail<input id="mail" type="email" required></label><label>Mot de passe<input id="pwd" minlength="6" type="password" required></label><button class="primary" value="login">Se connecter</button><button value="create">Créer un compte</button></form><p id="feedback" role="status"></p>`)
- access.onsubmit=async e=>{
- e.preventDefault()
- const method=e.submitter?.value==='create'?'createUserWithEmailAndPassword':'signInWithEmailAndPassword'
- access.inert=true;feedback.textContent='Connexion…'
- try{await auth[method](mail.value.trim(),pwd.value);pwd.value='';await loadAccount()}
- catch(err){if(auth.currentUser){show('<p>Compte connecté, mais lecture Firestore impossible.</p><button onclick="location.reload()">Réessayer</button><button onclick="logout()">Déconnexion</button>');return}
- feedback.textContent='Connexion impossible · '+err.code;access.inert=false}
- }
-}
-function fresh(name,d){return{name,d,t:0,day:1,money:2500,rep:85,done:0,id:0,jobs:[],fleet:[1,1,1,1,1],log:['Poste ouvert. Sélectionnez une alerte puis engagez une équipe.']}}
-function add(r=Math.floor(Math.random()*5),e=Math.floor(Math.random()*7)){
-let pos=.18+Math.random()*.64
-for(let n=0;n<12&&g.jobs.some(j=>j.r===r&&Math.abs(j.pos-pos)<.1);n++)pos=.14+Math.random()*.72
-g.jobs.push({id:++g.id,r,e,pos,limit:g.t+[45,85,65,56,110,75,60][e],u:-1})}
-function speed(n){if(!n&&dirty)flush();speedN=n;pause.textContent=n?'Ⅱ Pause':'▶ Démarrer';fast.textContent='×'+(n||1)}
-function show(html){speed(0);modal.innerHTML=html;modal.showModal()}
-modal.oncancel=e=>{if(!playing)e.preventDefault()}
-function login(){show(`<small style="color:#ffbc42">RÉSEAU PC　 /　 SIMULATION ROUTIÈRE</small><h1>Prise de service</h1>${profiles.map((p,i)=>`<button onclick="start(${i})">Reprendre · ${esc(p.name)} · ${depts[p.d][0]} · J${p.day}</button>`).join('')}<p>Crée ton profil en ligne et prends les commandes des cinq réseaux de ton département.</p><form id=signup><label>Indicatif du joueur</label><input id=nick required maxlength=22 placeholder="Ex. Thomas"><label>Département d’affectation</label><select id=dept>${depts.map(([c,n],i)=>`<option value="${i}" ${c==='67'?'selected':''}>${c} — ${n}</option>`).join('')}</select><button class=primary>Créer mon profil →</button></form><small>Carte fictive · Sauvegarde Firebase</small><button onclick="logout()">Déconnexion</button><small></small>${playing?'<button onclick="modal.close()">Retour</button>':''}`)
-signup.onsubmit=e=>{e.preventDefault();let name=nick.value.trim();if(!name)return;profiles.push(fresh(name,+dept.value));start(profiles.length-1)}}
-function start(i){playing=true;modal.close();setup(profiles[i]);save()}
-function setup(p){g=p;let [c,n,city]=depts[g.d],als=['67','68'].includes(c)
-services=['Concessionnaire'+(c==='67'?' · SANEF':''),'DIR · État',als?'CeA':'Département','Com-com','Commune']
+const money=n=>n.toLocaleString('fr-FR')+' €',pickOne=a=>a[Math.floor(Math.random()*a.length)],pads=n=>String(n).padStart(2,'0')
+function show(s,landing=false){speed(0);modal.className=landing?'landing':'';modal.innerHTML=s;if(!modal.open)modal.showModal()}
+modal.oncancel=e=>{if(!playing||g.lost)e.preventDefault()}
+function truck(k){return `<svg viewBox="0 0 90 44"><path fill="${colors[k]}" d="M5 11H51V30H55V8H72L84 21V34H5Z"/><path fill="#142d44" d="M59 12H70L78 21H59Z"/><path stroke="#fff" stroke-width="4" stroke-dasharray="6 5" d="M6 24H50"/><path stroke="#fab840" stroke-width="5" d="M58 5H70"/>${[19,40,69].map(x=>`<circle cx="${x}" cy="34" r="8" fill="#060d15" stroke="#718499"/><circle cx="${x}" cy="34" r="3" fill="#9eaebe"/>`).join('')}</svg>`}
+function cover(){
+let a='<svg viewBox="0 0 510 580" preserveAspectRatio="xMidYMid slice"><defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" fill="none" stroke="#7ab4c1" opacity=".14"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/>'
+for(let i=0;i<45;i++)a+='<circle cx="'+(i*131%540)+'" cy="'+(i*73%580)+'" r="'+(17+i%8*6)+'" fill="#377466" opacity=".23"/>'
+for(let [n,d] of ['M-50 330L570 8','M195 182C120 96 280 60 270 148S385 299 447 241S419 129 360 172L100 402','M-30 470Q230 460 240 250T560 73','M60 -45L500 565'].entries()){
+for(let [w,c,dash] of [[74,'#0b1722',''],[61,'#7b96a1',''],[57,'#354857',''],[2,'#e1e9e9','9 9']])a+=`<path d="${d}" stroke="${c}" stroke-width="${n===1?w*.37:w}" stroke-dasharray="${dash||'none'}" fill="none"/>`
+for(let j=0;j<7;j++)a+=`<rect x="-7" y="${n===1?0:j%2?7:-19}" width="19" height="10" rx="3" fill="${['#ffb840','#dcf4ff','#79bbdf'][j%3]}"><animateMotion dur="${13+n*3}s" begin="-${j*3.1}s" repeatCount="indefinite" rotate="auto" path="${d}"/></rect>`}
+return a+'<g transform="translate(280 254)"><circle r="62" fill="#ffb331" opacity=".14"/><circle r="48" stroke="#ffc056" fill="none" stroke-dasharray="4 5"/><path d="M0 -34L34 23H-34Z" fill="#ffbc46" stroke="#0a1a28" stroke-width="5" stroke-linejoin="round"/><text fill="#122638" text-anchor="middle" y="13" font-size="32" font-weight="900">!</text></g></svg>'}
+function fields(){return `<label>Indicatif<input id="nick" required maxlength="22" placeholder="Ex. Thomas"></label><label>Département<select id="dept">${depts.map(([c,n],i)=>`<option value="${i}" ${c==='67'?'selected':''}>${c} — ${n}</option>`).join('')}</select></label>`}
+function account(create=false,offline=false){
+show(`<div class="split"><div class="cover">${cover()}<div class="caption"><div class="brand">${brand.innerHTML}</div><div><i class="eyebrow">Centre de gestion routière</i><h1>À toi de gérer<br>la circulation.</h1><p>Décroche, engage tes véhicules et rouvre les voies dans ton département.</p></div></div></div><div class="form"><small class="eyebrow">Espace joueur　/　02</small><h1>${offline?'Mode local':create?'Nouveau compte':'Prise de service'}</h1>${offline?'<p>Firebase ne répond pas. Tu peux jouer en local ou recharger la page.</p><button class="wide" onclick="location.reload()">Réessayer</button>':`<nav><button class="${create?'':'on'}" onclick="account()">Connexion</button><button class="${create?'on':''}" onclick="account(true)">Inscription</button></nav><form id="access"><label>Adresse e-mail<input id="mail" type="email" placeholder="nom@exemple.fr" required autocomplete="email"></label><label>Mot de passe<input id="pwd" minlength="6" type="password" placeholder="6 caractères minimum" required autocomplete="${create?'new':'current'}-password"></label>${create?fields():''}<button class="wide gold">${create?'Créer mon compte':'Se connecter'} →</button></form>${create?'':'<button class="plain wide" onclick="recover()">Mot de passe oublié ?</button>'}<p id="feedback" role="status"></p>`}<div class="line"></div><button class="wide" onclick="demo()">Jouer sans compte →</button><small>Mode local · progression sur cet appareil</small></div></div>`,true)
+if(offline)return
+access.onsubmit=async e=>{
+e.preventDefault()
+let p=create?fresh(nick.value.trim(),+dept.value):null
+if(p&&!p.name)return
+access.inert=true;feedback.textContent='Connexion…'
+try{await auth[create?'createUserWithEmailAndPassword':'signInWithEmailAndPassword'](mail.value.trim(),pwd.value);if(p)profiles=[p];await loadAccount();if(p)start(0)}
+catch(err){if(auth.currentUser){show('<h2>Chargement interrompu</h2><p>Vérifie ta connexion pour récupérer tes profils.</p><button onclick="location.reload()">Réessayer</button><button onclick="logout()">Déconnexion</button>');return}
+access.inert=false;feedback.textContent=({'auth/email-already-in-use':'Cette adresse est déjà utilisée.','auth/invalid-credential':'Adresse ou mot de passe incorrect.','auth/network-request-failed':'Vérifie ta connexion.'})[err.code]||'Connexion impossible · '+err.code}
+}}
+async function recover(){if(!mail.reportValidity())return;try{await auth.sendPasswordResetEmail(mail.value.trim());feedback.textContent='Si le compte existe, consulte tes e-mails.'}catch{feedback.textContent='Envoi impossible. Vérifie ton adresse.'}}
+function demo(){guest=true;profiles=[];try{profiles=JSON.parse(localStorage.reseauDemo2||'[]')}catch{}login()}
+function login(){show(`<small class="eyebrow">${guest?'Mode local':'Compte Firebase'} · ${profiles.length} / 8 profils</small><h2>Choisir un secteur</h2>${profiles.map((p,i)=>`<button class="wide row" onclick="start(${i})"><i>${depts[p.d][0]}</i>${esc(p.name)}<small class="push">Jour ${p.day} · ${p.done} réussites →</small></button>`).join('')}${profiles.length<8?`<form id="signup" class="box">${fields()}<button class="wide gold">Ouvrir mon poste →</button></form>`:''}${playing?'<button class="wide" onclick="modal.close()">Retour au poste</button>':''}<button class="wide plain" onclick="${guest?'location.reload()':'logout()'}">${guest?'Retour à la connexion':'Déconnexion'}</button>`)
+if(profiles.length<8)signup.onsubmit=e=>{e.preventDefault();if(!nick.value.trim())return;profiles.push(fresh(nick.value.trim(),+dept.value));start(profiles.length-1)}}
+const kit=['Patrouille','Dépanneuse','Saleuse','Travaux','Hydrocurage'],verbs=['Baliser','Remorquer','Traiter','Réparer','Pomper']
+const cases=[
+['Collision en chaîne','Deux voitures bloquent la voie de gauche. Des débris couvrent la chaussée.',[0,1,3],62],
+['Véhicule en panne','Une voiture immobilisée sur la bande d’arrêt d’urgence.',[0,1],90],
+['Arbre sur la voie','Un tronc coupe les deux sens de circulation.',[0,3],74],
+['Plaque de verglas','Plusieurs véhicules ont dérapé sur le pont.',[0,2],66],
+['Chaussée dégradée','Un affaissement se forme près de la rive droite.',[0,3],120],
+['Débris sur voie','Une palette est tombée d’un camion.',[0],95],
+['Inondation','Le passage inférieur se remplit d’eau.',[0,4],64],
+['Poids lourd enlisé','Un semi bloque la bretelle et a endommagé la glissière.',[0,1,3],80],
+['Neige sur chaussée','Les premières congères se forment en sortie de virage.',[2],84],
+['Feux en panne','Un carrefour est privé de signalisation.',[0,3],110],
+['Boue sur route','Les roues d’engins agricoles ont recouvert la voie de terre.',[4],100],
+['Objet signalé','Un conducteur signale un pneu au milieu de la voie.',[0],82],
+['Canalisation rompue','De l’eau et du gravier envahissent la chaussée.',[0,4,3],75],
+['Glissière arrachée','Un choc a déplacé plusieurs mètres de barrière.',[0,3],104]]
+const weather=['Éclaircies','Pluie','Gel','Neige']
+function fresh(name,d){return{name,d,t:0,day:1,money:3200,rep:85,done:0,id:0,jobs:[],fleet:[1,1,1,1,1],log:[]}}
+const rank=()=>1+Math.floor(g.done/5),clock=()=>pads(6+Math.floor(g.t/30))+' h '+pads(g.t*2%60),demand=j=>cases[j.e][2][j.phase],unit=id=>g.units.find(u=>u.id===id),jobFor=u=>g.jobs.find(j=>j.vehicle===u.id),place=j=>roads[j.r]+' · PK '+Math.round(j.pos*90)
+function note(s){g.log.unshift(clock()+' · '+s);g.log.length=Math.min(24,g.log.length)}
+function recruit(base,k){g.units.push({id:++g.serial,base,k,back:0})}
+function init(p){
+g=p;let c=depts[g.d][0]
+services=[c==='67'?'SANEF':'Concessionnaire','DIR',['67','68'].includes(c)?'CeA':'Département','Com-com','Commune']
 roads=c==='67'?['A4','N4','D1004','IC 12','VC 7']:['A'+(g.d+1),'N'+(g.d+10),'D'+c,'IC 12','VC 7']
-if(!g.id){add(0,0);add(2,2);add(4,1);g.jobs.forEach((j,i)=>j.pos=[.32,.68,.39][i])}
-sel=g.jobs[0]?.id;tab=0;zone.innerHTML=`<small>SECTEUR ${c}　 /　 CARTE SIMULÉE</small><b>${n} · ${esc(g.name)}</b>`
-keymap.innerHTML=types.map((s,i)=>`<span style="color:${colors[i]}">━ ${s}</span>`).join('')
-let seed=g.d+4,R=()=> (seed=seed*16807%2147483647)/2147483647,h=270+R()*100
-let paths=[`M-20 89 Q180 230 290 189 T510 ${h} T920 550`,`M635 -20 Q650 179 510 ${h} T160 680`,`M-10 470 L230 411 Q300 390 290 189 T400 -10`,`M230 411 Q445 610 660 460 T920 220`,`M290 189 Q330 320 510 ${h} Q710 300 800 90`]
-let a=''
-for(let k=0;k<110;k++)a+=`<ellipse cx="${R()*900}" cy="${R()*660}" rx="${R()*122}" ry="${R()*95}" fill="#205845" opacity=".14"/>`
-for(let k=0;k<55;k++){let x=R()*900,y=R()*660;a+=`<path d="M${x-300} ${y-180} Q${x} ${y+80} ${x+130} ${y} l170 120" stroke="#68828a" opacity=".21" fill="none"/>`}
-a+='<path d="M820 -30 Q590 200 730 340 T520 690" stroke="#245977" stroke-width="15" fill="none"/>'
-for(let [x,y] of [[510,h],[290,189],[230,411],[660,460],[800,90]]){for(let k=0;k<130;k++)a+=`<rect x="${x+R()*125-65}" y="${y+R()*85-42}" width="10" height="6" fill="#41545a" opacity=".65" transform="rotate(-23 ${x} ${y})"/>`}
-paths.forEach((d,i)=>a+=`<path d="${d}" stroke="#091523" fill="none" stroke-width="${13-i}"/><path id="r${i}" d="${d}" stroke="${colors[i]}" fill="none" stroke-width="${7-i}"/><path d="${d}" stroke="#fff" opacity=".65" stroke-dasharray="6 10" fill="none"><animate attributeName="stroke-dashoffset" from="32" to="0" dur="2s" repeatCount="indefinite"/></path>`)
-scene.innerHTML=a+`<text x="498" y="${h+35}" text-anchor="middle" fill="white" stroke="#102231" stroke-width="5" paint-order="stroke" font-size="21" font-weight="700">${city}</text><g id="labels"></g><g id="pins"></g>`
-labels.innerHTML=roads.map((s,i)=>{let {x,y}=point(i,[.78,.14,.15,.25,.81][i]);return `<g transform="translate(${x} ${y})"><rect x="-26" y="-11" width="52" height="22" rx="4" fill="${colors[i]}"/><text text-anchor="middle" y="5" font-weight="bold" font-size="13">${s}</text></g>`}).join('');render()}
-function point(i,t){let path=document.getElementById('r'+i);return path.getPointAtLength(path.getTotalLength()*t)}
-function free(i){return g.fleet[i]-g.jobs.filter(j=>j.u===i).length}
-function note(s){g.log.unshift(s);g.log.length=Math.min(25,g.log.length)}
-function pick(id){sel=id;tab=0;render();panel.parentElement.scrollTop=0}
-function cost(j,i){return j.r===i?80:240}
-function duration(j,i){return [28,16,24,22,32,14,26][j.e]+(j.r===i?0:12)}
-function send(id,i){let j=g.jobs.find(j=>j.id===id);if(!j||j.u>=0||!free(i)||g.money<cost(j,i))return
-g.money-=cost(j,i);j.u=i;j.begin=g.t;j.end=g.t+duration(j,i);note(services[i]+' mobilisé sur '+roads[j.r]);sel=g.jobs.find(x=>x.u<0)?.id||id;if(!speedN)speed(1);save();render()}
-function buy(i){if(g.money<1200)return;g.money-=1200;g.fleet[i]++;note('Nouvelle équipe · '+services[i]);save();render()}
-function render(){
-let mins=360+g.t*2,time=String(Math.floor(mins/60)).padStart(2,0)+'h'+String(mins%60).padStart(2,0)
-stats.innerHTML=`<b>J${g.day} · ${time}</b><b style="color:#ffbf48">${g.money.toLocaleString('fr')} €</b><em>Confiance ${g.rep}%</em><b>${g.done} résolus</b>`
-radio.textContent=(persist?'':'Sauvegarde indisponible · ')+g.log[0]
-tabs.innerHTML=['Alertes '+g.jobs.length,'Équipes','Journal'].map((s,i)=>`<button class="${i===tab?'on':''}" onclick="tab=${i};render()">${s}</button>`).join('')
-pins.innerHTML=g.jobs.map(j=>{let {x,y}=point(j.r,j.pos),color=j.u>=0?'#56e7bc':j.limit-g.t<25?'#ff6464':'#ffb441';return `<g class="pin" transform="translate(${x} ${y})" onclick="pick(${j.id})"><circle r="26" fill="${color}" opacity=".22"/><circle r="17" stroke="${j.id===sel?'white':'#102031'}" stroke-width="3" fill="${color}"/><text y="6" text-anchor="middle" font-weight="900" fill="#152233">${j.u>=0?'✓':j.id}</text></g>`}).join('')
-let html=''
-if(tab===1)html='<h3>Parc d’intervention</h3><p>Une équipe supplémentaire peut traiter une alerte en parallèle.</p>'+services.map((s,i)=>`<div class=card><b style="color:${colors[i]}">${s}</b><p>${free(i)} / ${g.fleet[i]} disponibles · ${roads[i]}</p><button onclick="buy(${i})" ${g.money<1200?'disabled':''}>+ Équipe · 1 200 €</button></div>`).join('')
-else if(tab===2)html=g.log.map(s=>'<p class=card>'+s+'</p>').join('')
-else{
-let j=g.jobs.find(x=>x.id===sel)||g.jobs[0]
-if(!j)html='<h3>Réseau dégagé</h3><p>En attente du prochain appel. Tu peux accélérer le temps avec ×1.</p>'
-else{
-html=`<small>INTERVENTION Nº ${j.id}　 /　 ${types[j.r].toUpperCase()}</small><h2>${events[j.e]}</h2><p><b style="color:${colors[j.r]}">${roads[j.r]} · PK ${Math.round(j.pos*90)}</b>　${services[j.r]}</p>`
-if(j.u<0)html+=`<p>Prise en charge sous <i>${j.limit-g.t} s</i> · Prime 420 €</p>`+[j.r,...[0,1,2,3,4].filter(i=>i!==j.r&&free(i)>0)].map((i,k)=>`<button class="wide ${k?'':'primary'}" onclick="send(${j.id},${i})" ${!free(i)||g.money<cost(j,i)?'disabled':''}>${k?'Renfort':'Envoyer'} · ${services[i]} · ${free(i)?cost(j,i)+' €':'occupé'} ${free(i)?'('+duration(j,i)+' s)':''}</button>`).join('')
-else html+=`<em>${services[j.u]} · ${j.end-g.t} s restantes</em><progress value="${g.t-j.begin}" max="${j.end-j.begin}"></progress>`
-html+='<h3>Main courante</h3>'+g.jobs.map(x=>`<button onclick="pick(${x.id})" class="card ${j===x?'selected':''}"><span class=push style="float:right;color:${x.u>=0?'#59e4bd':'#ffb441'}">${x.u>=0?'En cours':(x.limit-g.t)+' s'}</span>#${x.id} · ${events[x.e]}<small>${roads[x.r]} · ${services[x.r]}</small></button>`).join('')}}
-panel.innerHTML=html}
-function tick(){if(!speedN)return;g.t++
-g.jobs=g.jobs.filter(j=>{if(j.u>=0?g.t>=j.end:g.t>=j.limit){if(j.u>=0){g.done++;g.money+=420;g.rep=Math.min(100,g.rep+3);note(roads[j.r]+' dégagée · +420 €')}else{g.rep-=15;note('Alerte manquée · '+roads[j.r]+' · −15 confiance')}return false}return true})
-if(g.rep<=0||(g.money<80&&!g.jobs.some(j=>j.u>=0))){g.rep=Math.max(0,g.rep);save();render();show(`<h2>Fin de service</h2><p>${g.done} incidents résolus. ${g.rep?'Budget épuisé.':'Confiance épuisée.'}</p><button onclick="restart()">Recommencer</button>`);return}
-if(g.t===360){g.day++;g.t=0;for(let j of g.jobs){j.limit-=360;if(j.u>=0){j.begin-=360;j.end-=360}}g.money+=500;note('Relève · +500 € de dotation');show(`<h2>Service terminé</h2><p>${g.done} interventions réussies au total. Confiance à ${g.rep} %. Dotation de 500 € reçue.</p><button class=primary onclick="modal.close();speed(1)">Jour ${g.day} →</button>`)}
-if(g.t&&g.t%Math.max(9,24-g.day*2)===0){add();note('Appel · '+events[g.jobs.at(-1).e]+' sur '+roads[g.jobs.at(-1).r])}
-save();render()}
+if(!g.units){
+Object.assign(g,{units:[],serial:0,levels:[1,1,1,1,1],weather:0,today:0,miss:0,next:g.t+42,bonus:false})
+g.fleet.forEach((v,i)=>{for(let k=0;k<v;k++)recruit(i,k?1:0)})
+;[1,2,3,4].forEach((k,i)=>recruit([0,1,2,4][i],k))
+for(let j of g.jobs){j.phase=0;j.vehicle=0;if(j.u>=0){let u=g.units.find(u=>u.base===j.u&&!jobFor(u));if(u){j.vehicle=u.id;j.arrive=j.begin;j.finish=j.end;j.legacy=true}}}
+if(!g.id){add(0,1,.31);add(2,5,.64);note('Poste ouvert. Sélectionne une alerte puis engage une patrouille.')}
+}
+sel=g.jobs[0]?.id;filterMode=tab=0;cam=[450,410,1]
+}
+function start(i){playing=true;speed(0);modal.close();init(profiles[i]);draw();render();save();if(g.lost)endGame()}
+function add(r=Math.floor(Math.random()*5),e=pickOne([0,1,2,4,5,7,9,11,13,...[[10],[6,10,12,6],[3,3],[8,3,8]][g.weather]]),pos=.15+Math.random()*.7){
+for(let i=0;i<15&&g.jobs.some(j=>j.r===r&&Math.abs(j.pos-pos)<.12);i++)pos=.14+Math.random()*.72
+const j={r,e,pos,id:++g.id,phase:0,vehicle:0,limit:g.t+cases[e][3]}
+g.jobs.push(j);note(cases[e][0]+' · '+place(j));if(!sel)sel=j.id;beep()
+}
+function toggleSound(){sound=!sound;if(sound){audioCtx??=new AudioContext();audioCtx.resume();beep()}soundBtn.textContent=sound?'Son activé':'Son désactivé'}
+function beep(){if(!sound)return;let a=audioCtx,o=a.createOscillator(),v=a.createGain();o.frequency.value=740;v.gain.value=.055;v.gain.exponentialRampToValueAtTime(.001,a.currentTime+.32);o.connect(v).connect(a.destination);o.start();o.stop(a.currentTime+.33)}
+function speed(n){if(n&&(!playing||g.lost||blocked))return;speedN=n;pause.textContent=n?'Ⅱ Pause':'▶ Démarrer';fast.textContent='×'+(n||1);if(!n&&dirty)flush()}
+const free=u=>!jobFor(u)&&u.back<=g.t,cost=(j,u)=>j.r===u.base?60:135,eta=(j,u)=>Math.max(3,Math.round(5+j.pos*9+(j.r===u.base?0:6)+g.weather*2-2*(g.levels[u.base]-1))),reward=j=>200+225*cases[j.e][2].length+25*Math.min(6,rank()),current=()=>g.jobs.find(j=>j.id===sel)
+function dispatch(id,uid){
+let j=current(),u=unit(uid)
+if(!j||j.id!==id||j.vehicle||!u||!free(u)||demand(j)!==u.k||g.money<cost(j,u))return
+g.money-=cost(j,u);j.vehicle=u.id;j.begin=g.t;j.arrive=g.t+eta(j,u);j.finish=j.arrive+[7,12,10,14,12][u.k]
+note(kit[u.k]+' '+u.id+' en route · '+place(j));if(!speedN)speed(1);render();save()
+}
+function divert(id){let j=current();if(!j||j.id!==id||j.detour||g.money<100)return;j.detour=true;j.limit+=35;g.money-=100;note('Déviation activée · '+place(j));render();save()}
+function tick(){
+if(!speedN)return
+g.t++
+for(let j of [...g.jobs]){
+if(!j.vehicle&&g.t>=j.limit){g.rep=Math.max(0,g.rep-(j.detour?5:12));g.miss++;note('Délai dépassé · '+place(j));g.jobs.splice(g.jobs.indexOf(j),1)}
+else if(j.vehicle&&g.t>=j.finish){
+unit(j.vehicle).back=g.t+7;j.vehicle=0;j.phase++
+if(j.legacy||j.phase>=cases[j.e][2].length){
+let pay=reward(j);g.jobs.splice(g.jobs.indexOf(j),1);g.done++;g.today++;g.rep=Math.min(100,g.rep+3);g.money+=pay;note(place(j)+' rouverte · +'+money(pay))
+if(g.today===6){g.money+=850;note('Objectif atteint · prime de 850 €')}
+}else{j.limit=g.t+75+(j.detour?20:0);note(place(j)+' · demande de renfort : '+kit[demand(j)]);beep()}
+}}
+if(!current())sel=g.jobs[0]?.id
+if(g.rep<=0||(g.money<60&&!g.jobs.some(j=>j.vehicle))){g.lost=true;render();save();return endGame()}
+if(g.t%90===0){g.weather=pickOne([0,1,2,3].filter(w=>w!==g.weather));note('Bulletin météo · '+weather[g.weather])}
+if(g.t>=g.next&&g.jobs.length<8){add();g.next=g.t+Math.max(15,35-g.day*2-Math.floor(Math.random()*9))}
+if(g.t>=360){
+let report=`<h2>Bilan du jour ${g.day}</h2><p>${g.today} interventions réussies · ${g.miss} manquées</p><p>Confiance : ${g.rep} % · Dotation : +500 €</p><button class="wide gold" onclick="modal.close();speed(1)">Prendre la relève →</button>`
+g.money+=500;g.t=0;g.day++;g.today=g.miss=0;g.next-=360
+for(let j of g.jobs)for(let k of ['begin','limit','arrive','finish'])if(k in j)j[k]-=360
+g.units.forEach(u=>u.back=Math.max(0,u.back-360));show(report)}
+save();render()
+}
+function endGame(){show(`<h2>Fin de service</h2><p>${g.rep?'Budget épuisé.':'Confiance épuisée.'} ${g.done} interventions réussies.</p><button class="wide gold" onclick="restart()">Recommencer ce profil</button><button class="wide" onclick="login()">Mes profils</button>`)}
 function restart(){let i=profiles.indexOf(g);profiles[i]=fresh(g.name,g.d);start(i)}
-function help(){show('<h2>Ton objectif</h2><p>Tiens de 6 h à 18 h sans perdre toute la confiance du public. Une seconde de jeu vaut deux minutes au poste. Les appels se rapprochent chaque jour.</p><p>Clique sur une pastille puis envoie une équipe avant la fin du compte à rebours. Le service responsable coûte 80 €. Un renfort coûte 240 € et prend 12 secondes de plus.</p><p>Chaque mission accomplie rapporte 420 € et 3 points. Un appel manqué coûte 15 points. Achète des équipes dans le parc en gardant de quoi intervenir.</p><p>Les routes et les compétences sont simplifiées pour le jeu. Sauvegarde automatique toutes les 15 secondes. Mets en pause et attends la synchronisation avant de quitter.</p><button onclick="modal.close()">Retour en pause</button>')}
+function point(i,t){let p=document.getElementById('route'+i);return p.getPointAtLength(p.getTotalLength()*t)}
+function draw(){
+let [code,name,city]=depts[g.d],seed=g.d+7,r=()=> (seed=seed*16807%2147483647)/2147483647,h=340+r()*120
+let paths=[`M-20 174 Q195 115 320 210 T655 ${h} Q790 630 650 850`,`M-30 620 Q160 640 310 520 T655 ${h} Q790 280 930 255`,`M130 -20 Q336 77 248 290 T310 520 Q460 770 360 850`,`M320 210 Q560 70 718 195 T655 ${h} Q555 600 310 520`,`M440 -20 Q395 242 655 ${h} Q480 604 502 840`]
+let a='<defs><pattern id="grid2" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 48V0H48" stroke="#7199aa" opacity=".09" fill="none"/></pattern></defs><rect x="-200" y="-400" width="1300" height="1700" fill="url(#grid2)"/>'
+for(let k=0;k<110;k++)a+=`<ellipse cx="${r()*900}" cy="${r()*820}" rx="${r()*120}" ry="${r()*100}" fill="#215940" opacity=".24"/>`
+for(let k=0;k<44;k++){let x=r()*900,y=r()*820;a+=`<path d="M${x-300} ${y-180} Q${x} ${y+80} ${x+130} ${y} l170 120" stroke="#75919a" opacity=".25" fill="none" stroke-width="2"/>`}
+a+='<path d="M820 -30 Q590 200 790 340 T604 940" stroke="#235877" stroke-width="20" fill="none"/>'
+let towns=[[655,h,city],[320,210,'Saverne'],[248,310,'Marmoutier'],[310,520,'Wasselonne'],[718,195,'Haguenau'],[502,690,'Molsheim']]
+for(let [x,y] of towns)for(let k=0;k<105;k++)a+=`<rect x="${x+r()*134-67}" y="${y+r()*85-42}" width="10" height="6" fill="#546870" opacity=".54" transform="rotate(-23 ${x} ${y})"/>`
+paths.forEach((d,i)=>a+=`<path d="${d}" stroke="#091523" fill="none" stroke-width="${16-i}"/><path id="route${i}" d="${d}" stroke="${colors[i]}" fill="none" stroke-width="${9-i}"/><path d="${d}" stroke="#fff" opacity=".65" stroke-width="2" stroke-dasharray="6 14" fill="none"><animate attributeName="stroke-dashoffset" from="40" to="0" dur="3s" repeatCount="indefinite"/></path>`)
+towns.forEach(([x,y,n],i)=>a+=`<text x="${x}" y="${y+36}" fill="white" text-anchor="middle" stroke="#102231" stroke-width="6" paint-order="stroke" font-size="${i?20:26}" font-weight="650">${i&&code!=='67'?['','Nord-Ouest','Bois','Ouest','Nord-Est','Sud'][i]:n}</text>`)
+scene.innerHTML=a+'<g id="labels"></g><g id="pins"></g>'
+labels.innerHTML=roads.map((s,i)=>{let {x,y}=point(i,[.72,.16,.17,.27,.8][i]);return `<g transform="translate(${x} ${y})"><rect x="-34" y="-14" width="68" height="28" rx="5" fill="${colors[i]}"/><text text-anchor="middle" y="6" font-weight="bold" font-size="17">${s}</text></g>`}).join('')
+legend.innerHTML=types.map((s,i)=>`<span style="color:${colors[i]}">━ ${s}</span>`).join('')
+zoom(0)
+}
+function zoom(f){if(!f)cam=[450,410,1];cam[2]=Math.min(3,Math.max(1,cam[2]*f));let [x,y,z]=cam,w=450/z,h=410/z;cam[0]=Math.max(w,Math.min(900-w,x));cam[1]=Math.max(h,Math.min(820-h,y));scene.setAttribute('viewBox',[cam[0]-w,cam[1]-h,2*w,2*h].join(' '))}
+scene.onpointerdown=e=>{if(e.target.closest('.pin'))return;drag=[e.clientX,e.clientY];scene.setPointerCapture(e.pointerId)}
+scene.onpointermove=e=>{if(!drag)return;let scale=1/scene.getScreenCTM().a;cam[0]+=(drag[0]-e.clientX)*scale;cam[1]+=(drag[1]-e.clientY)*scale;drag=[e.clientX,e.clientY];zoom(1)}
+scene.onpointerup=scene.onpointercancel=()=>drag=null
+const tint=j=>j.vehicle?'#58e4be':j.limit-g.t<=30?'#ff746f':'#ffc252'
+function markers(){
+pins.innerHTML=g.jobs.map(j=>{
+let {x,y}=point(j.r,j.pos),c=tint(j),v=''
+if(j.vehicle&&j.arrive>g.t){let p=point(j.r,j.pos*(g.t-j.begin)/(j.arrive-j.begin));v=`<circle cx="${p.x}" cy="${p.y}" r="11" fill="white" stroke="#208cff" stroke-width="6"/>`}
+return v+`<g class="pin" transform="translate(${x} ${y})" onclick="pick(${j.id})"><circle r="35" fill="${c}" opacity=".21"/><circle r="24" stroke="${j.id===sel?'#fff':'#102031'}" stroke-width="4" fill="${c}"/><text text-anchor="middle" font-weight="900" font-size="19" y="7" fill="#122334">${j.id}</text></g>`}).join('')
+}
+function pick(id){sel=id;tab=0;panel.scrollTop=0;render();if(innerWidth<701)panel.scrollIntoView({behavior:'smooth'})}
+function switchTab(i){tab=i;panel.scrollTop=0;render()}
+function depot(i){tab=3+i;render();panel.scrollTop=0}
+const prices=[850,1400,1300,1550,1650]
+function invest(i,k){
+let amt=k<0?g.levels[i]*1050:prices[k]
+if(g.money<amt+135||k<0&&(g.levels[i]>=3||rank()<g.levels[i]+1)||k>=0&&g.units.filter(u=>u.base===i).length>=g.levels[i]+3)return
+g.money-=amt;if(k<0)g.levels[i]++;else recruit(i,k)
+note(services[i]+' · '+(k<0?'Centre modernisé':kit[k]+' opérationnel'));save();render()
+}
+function fleet(){
+let i=tab-3
+if(i<0)return '<h2>Centres routiers</h2><p>Ouvre un centre pour renforcer sa flotte ou réduire ses délais.</p>'+services.map((s,b)=>{let us=g.units.filter(u=>u.base===b);return `<button class="wide unit" onclick="depot(${b})">${truck(b)}<span>${s}<small>Niv. ${g.levels[b]} · ${roads[b]}</small></span><em>${us.filter(free).length}/${us.length} ›</em></button>`}).join('')+'<p>Véhicules disponibles / total</p>'
+let us=g.units.filter(u=>u.base===i),l=g.levels[i],cap=l+3
+return `<button class="plain" onclick="switchTab(1)">← Tous les centres</button><h2>${services[i]}</h2><p>Niveau ${l} · ${us.length} / ${cap} places</p>${us.map(u=>`<div class="row between box"><b>${kit[u.k]} ${u.id}</b><em>${free(u)?'Libre':jobFor(u)?'Appel #'+jobFor(u).id:'Retour '+(u.back-g.t)+' s'}</em></div>`).join('')}${l<3?`<button class="wide" onclick="invest(${i},-1)" ${rank()<l+1||g.money<1050*l+135?'disabled':''}>Agrandir · ${money(1050*l)}</button><small>Grade ${l+1} requis · +1 place et −2 s de trajet</small>`:''}<h3>Véhicule avec équipage</h3>${kit.map((s,k)=>`<button class="wide unit" onclick="invest(${i},${k})" ${g.money<prices[k]+135||us.length>=cap?'disabled':''}>${truck(k)}<span>${s}</span><b>${money(prices[k])}</b></button>`).join('')}<small>Réserve après achat · 135 € minimum</small>`
+}
+function detail(j){
+if(!j)return '<h2>Réseau dégagé</h2><p>Prochain point radio dans '+Math.max(0,g.next-g.t)+' s. Tu peux accélérer ou gérer tes centres.</p>'
+let [title,msg,steps]=cases[j.e],k=demand(j),us=g.units.filter(u=>u.k===k).sort((a,b)=>Number(free(b))-Number(free(a))||eta(j,a)-eta(j,b))
+let s=`<div class="row between"><small class="eyebrow">Appel #${j.id}</small><em>+${money(reward(j))}</em></div><h2>${title}</h2><i>${place(j)} · ${services[j.r]}</i><div class="note">« ${msg} »</div><small class="eyebrow">Plan d’intervention</small>${steps.map((v,i)=>`<div class="step ${i<j.phase?'dim':i===j.phase?'active':''}"><b>${i<j.phase?'✓':i+1}</b>${v===0&&steps.length===1?'Dégager':verbs[v]} · ${kit[v]}</div>`).join('')}<div class="line"></div>`
+if(j.vehicle){
+let u=unit(j.vehicle)
+s+=`<div class="unit">${truck(u.k)}<span>${kit[u.k]} ${u.id}<small>${services[u.base]} · ${j.arrive>g.t?'En route':'Sur place'}</small></span><em>${j.finish-g.t} s</em></div><progress value="${g.t-j.begin}" max="${j.finish-j.begin}"></progress><p>La prochaine étape sera annoncée par radio.</p>`
+let next=g.jobs.find(x=>!x.vehicle);if(next)s+=`<button class="wide" onclick="pick(${next.id})">Appel suivant · #${next.id} →</button>`
+}else{
+s+=`<div class="row between"><b>Envoyer · ${kit[k]}</b><i>${j.limit-g.t} s</i></div>${us.map((u,i)=>`<button class="wide unit ${!i&&free(u)?'gold':''}" onclick="dispatch(${j.id},${u.id})" ${!free(u)||g.money<cost(j,u)?'disabled':''}>${truck(k)}<span>${services[u.base]} #${u.id}<small style="color:inherit">${free(u)?'Trajet '+eta(j,u)+' s':jobFor(u)?'En intervention':'Retour dans '+(u.back-g.t)+' s'}</small></span><b>${money(cost(j,u))}</b></button>`).join('')}`
+if(!us.some(free))s+='<p>Équipages occupés. Active une déviation ou achète un véhicule dans Centres.</p>'
+s+=j.detour?'<em>Déviation active</em>':`<button class="wide" onclick="divert(${j.id})" ${g.money<235?'disabled':''}>Dévier · +35 s · 100 €</button>`
+}return s
+}
+function render(){
+stats.innerHTML=`<b>J${g.day} · ${clock()}</b><i>${money(g.money)}</i><em>Confiance ${g.rep}%</em><span>Grade ${rank()}</span>`
+zone.innerHTML=`<div class="eyebrow">${depts[g.d][0]} · Carte simulée</div><b>${depts[g.d][1]} · ${weather[g.weather]}</b>`
+userBtn.textContent=playing?g.name:'Profils'
+radio.textContent=g.log[0]||'Poste en veille'
+markers()
+let wait=g.jobs.filter(j=>!j.vehicle),list=filterMode?wait:g.jobs
+queue.innerHTML=`<div class="row between"><h3>Appels radio</h3><span class="tag">${wait.length} À TRAITER</span></div><nav><button onclick="filterMode=0;render()" class="${filterMode?'':'on'}">Tous · ${g.jobs.length}</button><button onclick="filterMode=1;render()" class="${filterMode?'on':''}">En attente</button></nav><div class="line"></div>${list.map(j=>`<button class="job ${j.id===sel?'on':''}" style="--accent:${tint(j)}" onclick="pick(${j.id})"><div class="row between"><span class="tag" style="color:${colors[j.r]}">#${j.id}　${roads[j.r]}</span><b style="color:${tint(j)}">${(j.vehicle?j.finish:j.limit)-g.t} s</b></div><strong>${cases[j.e][0]}</strong><small>${j.vehicle?(g.t<j.arrive?'En route':'Sur place'):j.phase?'Renfort demandé':'En attente'} · ${kit[demand(j)]}</small></button>`).join('')||'<p>Aucun appel en attente.</p>'}<div class="box"><small class="eyebrow">Objectif du jour</small><h3>Rouvrir 6 axes</h3><progress max="6" value="${g.today}"></progress><div class="row between"><small>${g.today} réussites</small><em>${g.today>=6?'Prime reçue':'+850 €'}</em></div></div><small>${g.units.filter(free).length} / ${g.units.length} véhicules libres · ${g.done} missions réussies</small>`
+panel.innerHTML=`<nav>${['Mission','Centres','Journal'].map((s,i)=>`<button onclick="switchTab(${i})" class="${(tab>=3?1:tab)===i?'on':''}">${s}</button>`).join('')}</nav><div class="line"></div>`+(tab===0?detail(current()):tab===2?'<h2>Main courante</h2>'+g.log.map(s=>'<p class="box">'+esc(s)+'</p>').join(''):fleet())
+}
+function help(){show(`<small class="eyebrow">Manuel du poste</small><h2>Ta première permanence</h2><p>1. Choisis un appel sur la carte ou dans la liste. Le compteur indique le délai pour donner l’ordre de départ. Le premier envoi démarre le temps.</p><p>2. Envoie le véhicule demandé. Le gestionnaire local coûte 60 €, un renfort 135 €. La météo ralentit les trajets. Une déviation donne 35 secondes de plus.</p><p>3. Reviens sur les appels marqués « Renfort demandé ». Chaque étape nécessite un nouvel ordre. Un véhicule rentre au centre en 7 secondes.</p><p>4. Gagne un grade toutes les 5 missions. Améliore tes centres et achète des véhicules. Chaque appel manqué coûte 12 points de confiance, ou 5 avec déviation.</p><p>Le service dure 6 minutes à vitesse normale. Espace met en pause. Les tracés et les responsabilités sont simulés. Attends la synchronisation avant de quitter.</p><button class="gold wide" onclick="modal.close()">Retour en pause</button>`)}
+document.addEventListener('keydown',e=>{if(playing&&!modal.open&&e.code==='Space'&&e.target===document.body){e.preventDefault();speed(speedN?0:1)}})
 setInterval(()=>{for(let k=0;k<speedN;k++)tick()},1000)
-setup(fresh('Démo',67));boot()
+init(fresh('Démo',67));draw();render();boot()
 </script></html>
