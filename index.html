@@ -1,0 +1,232 @@
+<!doctype html><html lang="fr"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Réseau • PC routier</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09121c;color:#edf4fc;font:15px system-ui}header,footer,.row,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,footer{padding:15px 3%;background:#101d2b;border-bottom:1px solid #293847}strong{font:bold italic 23px Arial;letter-spacing:-1px}i{color:#ffbd46}small,label{display:block;color:#9eb3c7;font-size:12px}button,input,select{border:1px solid #34465b;border-radius:8px;background:#1a2a3b;color:inherit;padding:11px;font:inherit}button{cursor:pointer;font-weight:600;font-size:14px}button:hover,.on{border-color:#ffbf48;color:#ffbf48}button:disabled{opacity:.45;cursor:default}.primary,.primary:hover{color:#171d25;background:#ffbc42;border:0;padding:14px}.push{margin-left:auto}main{display:grid;grid-template-columns:1fr 375px;height:calc(100dvh - 135px);min-height:570px}#map{position:relative;overflow:hidden;background:#0d2028}svg{width:100%;height:100%;display:block}aside,dialog{background:#101c2a;border:1px solid #304155;padding:20px;overflow:auto}dialog{color:inherit;border-radius:18px;width:min(440px,94%);padding:28px}dialog::backdrop{background:#04101b99;backdrop-filter:blur(3px)}h1,h2,h3,p{margin:10px 0}p{color:#b4c6d9;line-height:1.55;font-size:14px}input,select,dialog button,.wide{width:100%;margin:7px 0}label{margin-top:14px}nav{gap:5px;margin-bottom:20px}nav button{flex:1}.card{padding:14px;background:#162638;border:1px solid #324457;border-radius:10px;margin:10px 0;text-align:left;width:100%}.selected{border-color:#ffbd46}em{color:#59e4bd;font-style:normal}b{font-variant-numeric:tabular-nums}progress{width:100%;accent-color:#58dfb5}.overlay{position:absolute;background:#0b1725ea;padding:12px 16px;border:1px solid #334455;border-radius:9px;left:18px;top:18px}.legend{top:auto;bottom:15px;font-size:12px;right:18px;justify-content:space-around}summary{cursor:pointer}footer{font-size:13px}.pin{cursor:pointer}.pin:hover{filter:brightness(1.4)}@media(max-width:850px){main{display:block;height:auto}#map{height:55vh;min-height:360px}.legend{gap:7px;bottom:3px;padding:5px}.overlay{left:5px;top:4px;padding:6px}.legend{top:auto}header{gap:8px;font-size:13px}aside{overflow:visible}header strong{font-size:18px}}
+</style>
+<header><strong><i>⫽</i> RÉSEAU <i>PC</i></strong><div id=stats class="row push"></div><button id=pause onclick="speed(speedN?0:1)">▶ Démarrer</button><button onclick="speed(speedN===3?1:3)" id=fast>×1</button><button onclick="help()">?</button><button onclick="login()">Profils</button></header>
+<main><div id=map><svg viewBox="0 0 900 660" id=scene></svg><div class=overlay id=zone></div><div class="overlay legend row" id=keymap></div></div><aside><nav id=tabs></nav><section id=panel></section></aside></main><footer><button id="syncLabel" onclick="flush()">Connexion…</button><em>● RADIO</em><span id=radio></span></footer>
+<dialog id=modal></dialog>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+const depts=`Ain|Bourg-en-Bresse
+Aisne|Laon
+Allier|Moulins
+Alpes-de-Haute-Provence|Digne-les-Bains
+Hautes-Alpes|Gap
+Alpes-Maritimes|Nice
+Ardèche|Privas
+Ardennes|Charleville-Mézières
+Ariège|Foix
+Aube|Troyes
+Aude|Carcassonne
+Aveyron|Rodez
+Bouches-du-Rhône|Marseille
+Calvados|Caen
+Cantal|Aurillac
+Charente|Angoulême
+Charente-Maritime|La Rochelle
+Cher|Bourges
+Corrèze|Tulle
+Corse-du-Sud|Ajaccio
+Haute-Corse|Bastia
+Côte-d'Or|Dijon
+Côtes-d'Armor|Saint-Brieuc
+Creuse|Guéret
+Dordogne|Périgueux
+Doubs|Besançon
+Drôme|Valence
+Eure|Évreux
+Eure-et-Loir|Chartres
+Finistère|Quimper
+Gard|Nîmes
+Haute-Garonne|Toulouse
+Gers|Auch
+Gironde|Bordeaux
+Hérault|Montpellier
+Ille-et-Vilaine|Rennes
+Indre|Châteauroux
+Indre-et-Loire|Tours
+Isère|Grenoble
+Jura|Lons-le-Saunier
+Landes|Mont-de-Marsan
+Loir-et-Cher|Blois
+Loire|Saint-Étienne
+Haute-Loire|Le Puy-en-Velay
+Loire-Atlantique|Nantes
+Loiret|Orléans
+Lot|Cahors
+Lot-et-Garonne|Agen
+Lozère|Mende
+Maine-et-Loire|Angers
+Manche|Saint-Lô
+Marne|Châlons-en-Champagne
+Haute-Marne|Chaumont
+Mayenne|Laval
+Meurthe-et-Moselle|Nancy
+Meuse|Bar-le-Duc
+Morbihan|Vannes
+Moselle|Metz
+Nièvre|Nevers
+Nord|Lille
+Oise|Beauvais
+Orne|Alençon
+Pas-de-Calais|Arras
+Puy-de-Dôme|Clermont-Ferrand
+Pyrénées-Atlantiques|Pau
+Hautes-Pyrénées|Tarbes
+Pyrénées-Orientales|Perpignan
+Bas-Rhin|Strasbourg
+Haut-Rhin|Colmar
+Rhône|Lyon
+Haute-Saône|Vesoul
+Saône-et-Loire|Mâcon
+Sarthe|Le Mans
+Savoie|Chambéry
+Haute-Savoie|Annecy
+Paris|Paris
+Seine-Maritime|Rouen
+Seine-et-Marne|Melun
+Yvelines|Versailles
+Deux-Sèvres|Niort
+Somme|Amiens
+Tarn|Albi
+Tarn-et-Garonne|Montauban
+Var|Toulon
+Vaucluse|Avignon
+Vendée|La Roche-sur-Yon
+Vienne|Poitiers
+Haute-Vienne|Limoges
+Vosges|Épinal
+Yonne|Auxerre
+Territoire de Belfort|Belfort
+Essonne|Évry-Courcouronnes
+Hauts-de-Seine|Nanterre
+Seine-Saint-Denis|Bobigny
+Val-de-Marne|Créteil
+Val-d'Oise|Pontoise
+Guadeloupe|Basse-Terre
+Martinique|Fort-de-France
+Guyane|Cayenne
+La Réunion|Saint-Denis
+Mayotte|Mamoudzou`.split('\n').map((s,i)=>[i<19?('0'+(i+1)).slice(-2):i<21?['2A','2B'][i-19]:i<96?String(i):['971','972','973','974','976'][i-96],...s.split('|')])
+const colors=['#5aaaff','#ff7676','#ffca55','#b598ff','#51dfbf'],types=['Autoroute','Nationale','Départementale','Intercommunale','Communale'],events=['Collision en chaîne','Véhicule en panne','Arbre sur la voie','Plaque de verglas','Chaussée dégradée','Débris sur voie','Inondation'],esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let profiles=[],persist=true
+let g,tab=0,sel=1,speedN=0,services,roads,playing=false
+let auth,db,ref,rev=0,dirty=false,busy=null,blocked=false
+function save(){if(!ref)return;dirty=true;syncLabel.textContent='En attente';if(!speedN)flush()}
+async function flush(){
+ if(busy)return busy
+ if(!dirty||blocked||!ref)return
+ const state=JSON.stringify(profiles),next=rev+1
+ dirty=false
+ busy=ref.set({state,rev:next}).then(()=>{rev=next;syncLabel.textContent=dirty?'En attente':'✓ Synchronisé'}).catch(err=>{
+ dirty=true;speed(0);blocked=err.code==='permission-denied'
+ syncLabel.textContent=blocked?'Conflit ou accès refusé · Recharge la page':'Échec · Réessayer'
+ }).finally(()=>busy=null)
+ return busy
+}
+setInterval(flush,15000)
+document.addEventListener('visibilitychange',()=>{if(document.hidden){speed(0);flush()}})
+window.addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue=''}})
+async function logout(){
+ speed(0);await flush();await flush()
+ if(dirty)return alert('Sauvegarde en attente. Vérifie la connexion.')
+ await auth.signOut();location.reload()
+}
+async function boot(){
+ show('<p>Connexion à Firebase…</p>')
+ try{
+ const config=window.firebaseConfig||await (await fetch('/__/firebase/init.json')).json()
+ firebase.initializeApp(config)
+ auth=firebase.auth();db=firebase.firestore()
+ await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION)
+ await new Promise(resolve=>{const off=auth.onAuthStateChanged(()=>{off();resolve()})})
+ if(auth.currentUser)await loadAccount()
+ else account()
+ }catch(e){show('<h2>Firebase indisponible</h2><p>Vérifie la configuration Web, la connexion et les règles Firestore.</p><button onclick="location.reload()">Réessayer</button>')}
+}
+async function loadAccount(){
+ ref=db.collection('reseauPC').doc(auth.currentUser.uid)
+ const snap=await ref.get({source:'server'})
+ if(snap.exists){rev=snap.data().rev;profiles=JSON.parse(snap.data().state)}
+ syncLabel.textContent='✓ Connecté'
+ login()
+}
+function account(){
+ show(`<small>RÉSEAU PC · ESPACE JOUEUR</small><h1>Prise de service</h1><form id="access"><label>Adresse e-mail<input id="mail" type="email" required></label><label>Mot de passe<input id="pwd" minlength="6" type="password" required></label><button class="primary" value="login">Se connecter</button><button value="create">Créer un compte</button></form><p id="feedback" role="status"></p>`)
+ access.onsubmit=async e=>{
+ e.preventDefault()
+ const method=e.submitter?.value==='create'?'createUserWithEmailAndPassword':'signInWithEmailAndPassword'
+ access.inert=true;feedback.textContent='Connexion…'
+ try{await auth[method](mail.value.trim(),pwd.value);pwd.value='';await loadAccount()}
+ catch(err){if(auth.currentUser){show('<p>Compte connecté, mais lecture Firestore impossible.</p><button onclick="location.reload()">Réessayer</button><button onclick="logout()">Déconnexion</button>');return}
+ feedback.textContent='Connexion impossible · '+err.code;access.inert=false}
+ }
+}
+function fresh(name,d){return{name,d,t:0,day:1,money:2500,rep:85,done:0,id:0,jobs:[],fleet:[1,1,1,1,1],log:['Poste ouvert. Sélectionnez une alerte puis engagez une équipe.']}}
+function add(r=Math.floor(Math.random()*5),e=Math.floor(Math.random()*7)){
+let pos=.18+Math.random()*.64
+for(let n=0;n<12&&g.jobs.some(j=>j.r===r&&Math.abs(j.pos-pos)<.1);n++)pos=.14+Math.random()*.72
+g.jobs.push({id:++g.id,r,e,pos,limit:g.t+[45,85,65,56,110,75,60][e],u:-1})}
+function speed(n){if(!n&&dirty)flush();speedN=n;pause.textContent=n?'Ⅱ Pause':'▶ Démarrer';fast.textContent='×'+(n||1)}
+function show(html){speed(0);modal.innerHTML=html;modal.showModal()}
+modal.oncancel=e=>{if(!playing)e.preventDefault()}
+function login(){show(`<small style="color:#ffbc42">RÉSEAU PC　 /　 SIMULATION ROUTIÈRE</small><h1>Prise de service</h1>${profiles.map((p,i)=>`<button onclick="start(${i})">Reprendre · ${esc(p.name)} · ${depts[p.d][0]} · J${p.day}</button>`).join('')}<p>Crée ton profil en ligne et prends les commandes des cinq réseaux de ton département.</p><form id=signup><label>Indicatif du joueur</label><input id=nick required maxlength=22 placeholder="Ex. Thomas"><label>Département d’affectation</label><select id=dept>${depts.map(([c,n],i)=>`<option value="${i}" ${c==='67'?'selected':''}>${c} — ${n}</option>`).join('')}</select><button class=primary>Créer mon profil →</button></form><small>Carte fictive · Sauvegarde Firebase</small><button onclick="logout()">Déconnexion</button><small></small>${playing?'<button onclick="modal.close()">Retour</button>':''}`)
+signup.onsubmit=e=>{e.preventDefault();let name=nick.value.trim();if(!name)return;profiles.push(fresh(name,+dept.value));start(profiles.length-1)}}
+function start(i){playing=true;modal.close();setup(profiles[i]);save()}
+function setup(p){g=p;let [c,n,city]=depts[g.d],als=['67','68'].includes(c)
+services=['Concessionnaire'+(c==='67'?' · SANEF':''),'DIR · État',als?'CeA':'Département','Com-com','Commune']
+roads=c==='67'?['A4','N4','D1004','IC 12','VC 7']:['A'+(g.d+1),'N'+(g.d+10),'D'+c,'IC 12','VC 7']
+if(!g.id){add(0,0);add(2,2);add(4,1);g.jobs.forEach((j,i)=>j.pos=[.32,.68,.39][i])}
+sel=g.jobs[0]?.id;tab=0;zone.innerHTML=`<small>SECTEUR ${c}　 /　 CARTE SIMULÉE</small><b>${n} · ${esc(g.name)}</b>`
+keymap.innerHTML=types.map((s,i)=>`<span style="color:${colors[i]}">━ ${s}</span>`).join('')
+let seed=g.d+4,R=()=> (seed=seed*16807%2147483647)/2147483647,h=270+R()*100
+let paths=[`M-20 89 Q180 230 290 189 T510 ${h} T920 550`,`M635 -20 Q650 179 510 ${h} T160 680`,`M-10 470 L230 411 Q300 390 290 189 T400 -10`,`M230 411 Q445 610 660 460 T920 220`,`M290 189 Q330 320 510 ${h} Q710 300 800 90`]
+let a=''
+for(let k=0;k<110;k++)a+=`<ellipse cx="${R()*900}" cy="${R()*660}" rx="${R()*122}" ry="${R()*95}" fill="#205845" opacity=".14"/>`
+for(let k=0;k<55;k++){let x=R()*900,y=R()*660;a+=`<path d="M${x-300} ${y-180} Q${x} ${y+80} ${x+130} ${y} l170 120" stroke="#68828a" opacity=".21" fill="none"/>`}
+a+='<path d="M820 -30 Q590 200 730 340 T520 690" stroke="#245977" stroke-width="15" fill="none"/>'
+for(let [x,y] of [[510,h],[290,189],[230,411],[660,460],[800,90]]){for(let k=0;k<130;k++)a+=`<rect x="${x+R()*125-65}" y="${y+R()*85-42}" width="10" height="6" fill="#41545a" opacity=".65" transform="rotate(-23 ${x} ${y})"/>`}
+paths.forEach((d,i)=>a+=`<path d="${d}" stroke="#091523" fill="none" stroke-width="${13-i}"/><path id="r${i}" d="${d}" stroke="${colors[i]}" fill="none" stroke-width="${7-i}"/><path d="${d}" stroke="#fff" opacity=".65" stroke-dasharray="6 10" fill="none"><animate attributeName="stroke-dashoffset" from="32" to="0" dur="2s" repeatCount="indefinite"/></path>`)
+scene.innerHTML=a+`<text x="498" y="${h+35}" text-anchor="middle" fill="white" stroke="#102231" stroke-width="5" paint-order="stroke" font-size="21" font-weight="700">${city}</text><g id="labels"></g><g id="pins"></g>`
+labels.innerHTML=roads.map((s,i)=>{let {x,y}=point(i,[.78,.14,.15,.25,.81][i]);return `<g transform="translate(${x} ${y})"><rect x="-26" y="-11" width="52" height="22" rx="4" fill="${colors[i]}"/><text text-anchor="middle" y="5" font-weight="bold" font-size="13">${s}</text></g>`}).join('');render()}
+function point(i,t){let path=document.getElementById('r'+i);return path.getPointAtLength(path.getTotalLength()*t)}
+function free(i){return g.fleet[i]-g.jobs.filter(j=>j.u===i).length}
+function note(s){g.log.unshift(s);g.log.length=Math.min(25,g.log.length)}
+function pick(id){sel=id;tab=0;render();panel.parentElement.scrollTop=0}
+function cost(j,i){return j.r===i?80:240}
+function duration(j,i){return [28,16,24,22,32,14,26][j.e]+(j.r===i?0:12)}
+function send(id,i){let j=g.jobs.find(j=>j.id===id);if(!j||j.u>=0||!free(i)||g.money<cost(j,i))return
+g.money-=cost(j,i);j.u=i;j.begin=g.t;j.end=g.t+duration(j,i);note(services[i]+' mobilisé sur '+roads[j.r]);sel=g.jobs.find(x=>x.u<0)?.id||id;if(!speedN)speed(1);save();render()}
+function buy(i){if(g.money<1200)return;g.money-=1200;g.fleet[i]++;note('Nouvelle équipe · '+services[i]);save();render()}
+function render(){
+let mins=360+g.t*2,time=String(Math.floor(mins/60)).padStart(2,0)+'h'+String(mins%60).padStart(2,0)
+stats.innerHTML=`<b>J${g.day} · ${time}</b><b style="color:#ffbf48">${g.money.toLocaleString('fr')} €</b><em>Confiance ${g.rep}%</em><b>${g.done} résolus</b>`
+radio.textContent=(persist?'':'Sauvegarde indisponible · ')+g.log[0]
+tabs.innerHTML=['Alertes '+g.jobs.length,'Équipes','Journal'].map((s,i)=>`<button class="${i===tab?'on':''}" onclick="tab=${i};render()">${s}</button>`).join('')
+pins.innerHTML=g.jobs.map(j=>{let {x,y}=point(j.r,j.pos),color=j.u>=0?'#56e7bc':j.limit-g.t<25?'#ff6464':'#ffb441';return `<g class="pin" transform="translate(${x} ${y})" onclick="pick(${j.id})"><circle r="26" fill="${color}" opacity=".22"/><circle r="17" stroke="${j.id===sel?'white':'#102031'}" stroke-width="3" fill="${color}"/><text y="6" text-anchor="middle" font-weight="900" fill="#152233">${j.u>=0?'✓':j.id}</text></g>`}).join('')
+let html=''
+if(tab===1)html='<h3>Parc d’intervention</h3><p>Une équipe supplémentaire peut traiter une alerte en parallèle.</p>'+services.map((s,i)=>`<div class=card><b style="color:${colors[i]}">${s}</b><p>${free(i)} / ${g.fleet[i]} disponibles · ${roads[i]}</p><button onclick="buy(${i})" ${g.money<1200?'disabled':''}>+ Équipe · 1 200 €</button></div>`).join('')
+else if(tab===2)html=g.log.map(s=>'<p class=card>'+s+'</p>').join('')
+else{
+let j=g.jobs.find(x=>x.id===sel)||g.jobs[0]
+if(!j)html='<h3>Réseau dégagé</h3><p>En attente du prochain appel. Tu peux accélérer le temps avec ×1.</p>'
+else{
+html=`<small>INTERVENTION Nº ${j.id}　 /　 ${types[j.r].toUpperCase()}</small><h2>${events[j.e]}</h2><p><b style="color:${colors[j.r]}">${roads[j.r]} · PK ${Math.round(j.pos*90)}</b>　${services[j.r]}</p>`
+if(j.u<0)html+=`<p>Prise en charge sous <i>${j.limit-g.t} s</i> · Prime 420 €</p>`+[j.r,...[0,1,2,3,4].filter(i=>i!==j.r&&free(i)>0)].map((i,k)=>`<button class="wide ${k?'':'primary'}" onclick="send(${j.id},${i})" ${!free(i)||g.money<cost(j,i)?'disabled':''}>${k?'Renfort':'Envoyer'} · ${services[i]} · ${free(i)?cost(j,i)+' €':'occupé'} ${free(i)?'('+duration(j,i)+' s)':''}</button>`).join('')
+else html+=`<em>${services[j.u]} · ${j.end-g.t} s restantes</em><progress value="${g.t-j.begin}" max="${j.end-j.begin}"></progress>`
+html+='<h3>Main courante</h3>'+g.jobs.map(x=>`<button onclick="pick(${x.id})" class="card ${j===x?'selected':''}"><span class=push style="float:right;color:${x.u>=0?'#59e4bd':'#ffb441'}">${x.u>=0?'En cours':(x.limit-g.t)+' s'}</span>#${x.id} · ${events[x.e]}<small>${roads[x.r]} · ${services[x.r]}</small></button>`).join('')}}
+panel.innerHTML=html}
+function tick(){if(!speedN)return;g.t++
+g.jobs=g.jobs.filter(j=>{if(j.u>=0?g.t>=j.end:g.t>=j.limit){if(j.u>=0){g.done++;g.money+=420;g.rep=Math.min(100,g.rep+3);note(roads[j.r]+' dégagée · +420 €')}else{g.rep-=15;note('Alerte manquée · '+roads[j.r]+' · −15 confiance')}return false}return true})
+if(g.rep<=0||(g.money<80&&!g.jobs.some(j=>j.u>=0))){g.rep=Math.max(0,g.rep);save();render();show(`<h2>Fin de service</h2><p>${g.done} incidents résolus. ${g.rep?'Budget épuisé.':'Confiance épuisée.'}</p><button onclick="restart()">Recommencer</button>`);return}
+if(g.t===360){g.day++;g.t=0;for(let j of g.jobs){j.limit-=360;if(j.u>=0){j.begin-=360;j.end-=360}}g.money+=500;note('Relève · +500 € de dotation');show(`<h2>Service terminé</h2><p>${g.done} interventions réussies au total. Confiance à ${g.rep} %. Dotation de 500 € reçue.</p><button class=primary onclick="modal.close();speed(1)">Jour ${g.day} →</button>`)}
+if(g.t&&g.t%Math.max(9,24-g.day*2)===0){add();note('Appel · '+events[g.jobs.at(-1).e]+' sur '+roads[g.jobs.at(-1).r])}
+save();render()}
+function restart(){let i=profiles.indexOf(g);profiles[i]=fresh(g.name,g.d);start(i)}
+function help(){show('<h2>Ton objectif</h2><p>Tiens de 6 h à 18 h sans perdre toute la confiance du public. Une seconde de jeu vaut deux minutes au poste. Les appels se rapprochent chaque jour.</p><p>Clique sur une pastille puis envoie une équipe avant la fin du compte à rebours. Le service responsable coûte 80 €. Un renfort coûte 240 € et prend 12 secondes de plus.</p><p>Chaque mission accomplie rapporte 420 € et 3 points. Un appel manqué coûte 15 points. Achète des équipes dans le parc en gardant de quoi intervenir.</p><p>Les routes et les compétences sont simplifiées pour le jeu. Sauvegarde automatique toutes les 15 secondes. Mets en pause et attends la synchronisation avant de quitter.</p><button onclick="modal.close()">Retour en pause</button>')}
+setInterval(()=>{for(let k=0;k<speedN;k++)tick()},1000)
+setup(fresh('Démo',67));boot()
+</script></html>
